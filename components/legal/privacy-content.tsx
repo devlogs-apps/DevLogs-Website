@@ -167,7 +167,7 @@ export function PrivacyContent({
                 },
             {
               title: "4.5 Photos and images you choose",
-              body: "Photo frame and editor apps open only the photos you pick, using Android's photo picker or a permission you grant. Editing happens on your device and results are saved to your device. Your photos are never uploaded to us.",
+              body: "Photo frame, editor and image-compression apps open only the photos you pick, using Android's photo picker or a permission you grant. Editing and compression happen on your device and results are saved to your device. Your photos are never uploaded to us.",
             },
             {
               title: "4.6 Purchase information",
@@ -200,7 +200,7 @@ export function PrivacyContent({
               verify purchases and send crash reports.
             </>,
             <>
-              <strong>Photos and media</strong>, only for the images you choose to frame,
+              <strong>Photos and media</strong>, only for the images you choose to frame, compress,
               edit or save. Where possible we use Android&apos;s photo picker, which needs
               no permission at all.
             </>,
