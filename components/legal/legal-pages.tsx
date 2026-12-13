@@ -7,8 +7,11 @@ export function PrivacyAppPage({
   appName,
   disclaimer,
   childDirected,
+  microphone,
 }: {
   appName: string
+  /** App listens through the microphone (clap detection): adds the disclosure. */
+  microphone?: boolean
   /** Optional notice shown above the policy, e.g. a fan-made / trademark disclaimer. */
   disclaimer?: ReactNode
   /** Kids/family app: COPPA + Google Play Families wording, no personalized ads. */
@@ -24,7 +27,7 @@ export function PrivacyAppPage({
       toc={PRIVACY_TOC}
     >
       {disclaimer ? <Callout title="Disclaimer">{disclaimer}</Callout> : null}
-      <PrivacyContent appName={appName} childDirected={childDirected} />
+      <PrivacyContent appName={appName} childDirected={childDirected} microphone={microphone} />
     </LegalShell>
   )
 }

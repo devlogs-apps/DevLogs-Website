@@ -24,9 +24,11 @@ export const PRIVACY_TOC: TocItem[] = [
 export function PrivacyContent({
   appName,
   childDirected,
+  microphone,
 }: {
   appName?: string
   childDirected?: boolean
+  microphone?: boolean
 }) {
   const app = appName ? `the ${appName} app` : "our apps"
   const App = appName ? appName : "Our apps"
@@ -189,12 +191,31 @@ export function PrivacyContent({
             </>
           ) : null}
         </Callout>
+        {microphone ? (
+          <Callout title="Microphone use">
+            {App} uses your microphone to listen for claps so it can alert you and help you
+            find your phone. It listens only while you have detection switched on,
+            including in the background or with the screen off, and shows a notification
+            while it does. Sound is analyzed on your device in real time. It is never
+            recorded, saved, sent to us or shared with advertisers or anyone else. You can
+            stop it at any time by switching detection off or revoking the microphone
+            permission in Android settings.
+          </Callout>
+        ) : null}
         <p>
           Our apps only request the Android permissions a feature needs. Depending on the
           app, these may include:
         </p>
         <Bullets
           items={[
+            ...(microphone
+              ? [
+                  <>
+                    <strong>Microphone and foreground service</strong>, to detect claps
+                    while detection is switched on.
+                  </>,
+                ]
+              : []),
             <>
               <strong>Internet and network state</strong>, to load content, show ads,
               verify purchases and send crash reports.
