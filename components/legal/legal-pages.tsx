@@ -8,8 +8,11 @@ export function PrivacyAppPage({
   disclaimer,
   childDirected,
   microphone,
+  location,
 }: {
   appName: string
+  /** App reads device location (GPS/maps): adds the disclosure and fixes the "never collect" list. */
+  location?: boolean
   /** App listens through the microphone (clap detection): adds the disclosure. */
   microphone?: boolean
   /** Optional notice shown above the policy, e.g. a fan-made / trademark disclaimer. */
@@ -27,7 +30,7 @@ export function PrivacyAppPage({
       toc={PRIVACY_TOC}
     >
       {disclaimer ? <Callout title="Disclaimer">{disclaimer}</Callout> : null}
-      <PrivacyContent appName={appName} childDirected={childDirected} microphone={microphone} />
+      <PrivacyContent appName={appName} childDirected={childDirected} microphone={microphone} location={location} />
     </LegalShell>
   )
 }

@@ -25,10 +25,12 @@ export function PrivacyContent({
   appName,
   childDirected,
   microphone,
+  location,
 }: {
   appName?: string
   childDirected?: boolean
   microphone?: boolean
+  location?: boolean
 }) {
   const app = appName ? `the ${appName} app` : "our apps"
   const App = appName ? appName : "Our apps"
@@ -178,7 +180,7 @@ export function PrivacyContent({
           ]}
         />
         <Callout title="Information we never collect">
-          We do not collect your name (unless you email us), precise GPS location, your
+          We do not collect your name (unless you email us), {location ? "" : "precise GPS location, "}your
           contacts, microphone audio, payment card or bank details, health data, or login
           credentials, and we never upload your photos. We do not require you to create an
           account.
@@ -191,6 +193,19 @@ export function PrivacyContent({
             </>
           ) : null}
         </Callout>
+        {location ? (
+          <Callout title="Location use">
+            {App} uses your device&apos;s location, only after you grant the location
+            permission, to show your current coordinates, place you on the map and let you
+            copy or share them. Your location is read and processed on your device. We do
+            not store your location on our servers, build a location history or link it to
+            you. If you use a map or address lookup, the map provider receives the
+            coordinates needed to load that map or result, under its own privacy policy.
+            Coordinates leave your device to anyone else only when you choose to share
+            them. You can revoke the permission at any time in Android settings, and you
+            can choose approximate instead of precise location where Android offers it.
+          </Callout>
+        ) : null}
         {microphone ? (
           <Callout title="Microphone use">
             {App} uses your microphone to listen for claps so it can alert you and help you
@@ -208,6 +223,14 @@ export function PrivacyContent({
         </p>
         <Bullets
           items={[
+            ...(location
+              ? [
+                  <>
+                    <strong>Location (precise and approximate)</strong>, to show your
+                    coordinates and position on the map.
+                  </>,
+                ]
+              : []),
             ...(microphone
               ? [
                   <>
