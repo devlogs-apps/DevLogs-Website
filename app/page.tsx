@@ -9,6 +9,35 @@ import { ContactCta } from "@/components/contact-cta"
 import { EmptyApps } from "@/components/empty-apps"
 import { ArcSection, CountUp, FadeIn } from "@/components/motion"
 import { getPlayStoreApps, summarizeApps } from "@/lib/play-store"
+import { SITE } from "@/lib/site"
+
+const ORIGIN = "https://www.devlogs.pro"
+
+// Only facts already published in lib/site.ts; no ratings or install counts.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${ORIGIN}/#organization`,
+      name: SITE.name,
+      legalName: SITE.legalName,
+      url: ORIGIN,
+      logo: `${ORIGIN}/logo.png`,
+      email: SITE.email,
+      telephone: SITE.phone,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Shop No 21, New Ghalla Mandi",
+        addressLocality: "Bhakkar",
+        postalCode: "30000",
+        addressCountry: "PK",
+      },
+      sameAs: [SITE.playStoreUrl],
+    },
+    { "@type": "WebSite", "@id": `${ORIGIN}/#website`, url: ORIGIN, name: SITE.name, publisher: { "@id": `${ORIGIN}/#organization` } },
+  ],
+}
 
 export const metadata: Metadata = { alternates: { canonical: "/" } }
 
@@ -19,6 +48,10 @@ export default async function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <Header />
       <main className="flex-1">
         {/* Hero */}
