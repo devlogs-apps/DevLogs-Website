@@ -22,6 +22,27 @@ export default async function AppsPage() {
   const apps = await getPlayStoreApps()
   const summary = summarizeApps(apps)
 
+  // Names, links and descriptions only; no ratings or prices (not verified for markup).
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "DevLogs Android apps on Google Play",
+    itemListElement: apps.map((app, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "MobileApplication",
+        name: app.title,
+        url: app.url,
+        image: app.icon,
+        description: app.summary || undefined,
+        operatingSystem: "ANDROID",
+        applicationCategory: "MobileApplication",
+        publisher: { "@id": "https://www.devlogs.pro/#organization" },
+      },
+    })),
+  }
+
   const stats = [
     { value: String(summary.appCount), label: "Apps live" },
     { value: summary.totalInstalls, label: "Downloads" },
@@ -30,6 +51,12 @@ export default async function AppsPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      {apps.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      )}
       <Header />
       <main className="flex-1">
         <section className="mx-auto grid w-full max-w-[1200px] gap-10 px-4 pb-12 pt-6 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:pt-10">
@@ -62,13 +89,16 @@ export default async function AppsPage() {
           {apps.length === 0 ? (
             <EmptyApps />
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-              {apps.map((app, i) => (
-                <FadeIn key={app.appId} delay={(i % 3) * 0.08} className="h-full">
-                  <AppCard app={app} className="h-full" />
-                </FadeIn>
-              ))}
-            </div>
+            <>
+              <h2 className="heading mb-6 text-3xl">Android apps on Google Play</h2>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                {apps.map((app, i) => (
+                  <FadeIn key={app.appId} delay={(i % 3) * 0.08} className="h-full">
+                    <AppCard app={app} className="h-full" />
+                  </FadeIn>
+                ))}
+              </div>
+            </>
           )}
         </section>
       </main>

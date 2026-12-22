@@ -30,7 +30,7 @@ export function AppCard({ app, className }: { app: PlayStoreApp; className?: str
         <div className="flex items-center gap-3.5">
           <Image
             src={app.icon}
-            alt=""
+            alt={`${app.title} app icon`}
             width={56}
             height={56}
             className="h-14 w-14 shrink-0 rounded-[16px] object-cover"

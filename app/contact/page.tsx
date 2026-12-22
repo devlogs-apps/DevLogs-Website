@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ContactForm } from "@/components/contact-form"
@@ -68,6 +69,18 @@ export default function ContactPage() {
             <div className="rounded-[32px] bg-paper p-6 sm:p-10">
               <ContactForm />
             </div>
+          </div>
+
+          <div className="mt-16 max-w-2xl space-y-3">
+            <h2 className="heading text-3xl">Support for our apps</h2>
+            <p className="text-lg leading-[1.33] text-slate">
+              Writing about a problem? Tell us the app name, your Android version and your
+              device model so we can reproduce it. Browse every app on our{" "}
+              <Link href="/apps" className="underline">apps page</Link>, or read the{" "}
+              <Link href="/privacy-policy" className="underline">privacy policy</Link> and{" "}
+              <Link href="/terms-and-conditions" className="underline">terms</Link> that apply
+              to them.
+            </p>
           </div>
         </section>
       </main>
