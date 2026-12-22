@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -8,6 +9,8 @@ import { ContactCta } from "@/components/contact-cta"
 import { EmptyApps } from "@/components/empty-apps"
 import { ArcSection, CountUp, FadeIn } from "@/components/motion"
 import { getPlayStoreApps, summarizeApps } from "@/lib/play-store"
+
+export const metadata: Metadata = { alternates: { canonical: "/" } }
 
 export default async function HomePage() {
   const apps = await getPlayStoreApps()

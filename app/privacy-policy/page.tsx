@@ -3,7 +3,8 @@ import { LegalShell, PRIVACY_LAST_UPDATED } from "@/components/legal/legal-shell
 import { PRIVACY_TOC, PrivacyContent } from "@/components/legal/privacy-content"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy · DevLogs",
+  title: "Privacy Policy",
+  alternates: { canonical: "/privacy-policy" },
   description:
     "How DevLogs collects, uses and protects your data across every app we publish on Google Play. GDPR, CCPA, COPPA and Google Play compliant.",
 }

@@ -6,6 +6,7 @@ import { RiseLines } from "@/components/rise-lines"
 import { SITE } from "@/lib/site"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description:
     "Get in touch with DevLogs. Feedback, ideas, partnerships, or support for any of our Android apps.",

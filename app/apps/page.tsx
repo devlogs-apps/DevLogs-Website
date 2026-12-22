@@ -8,6 +8,7 @@ import { CountUp, FadeIn } from "@/components/motion"
 import { getPlayStoreApps, summarizeApps } from "@/lib/play-store"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/apps" },
   title: "Apps",
   description:
     "Every app DevLogs has shipped on Google Play. Clean, fast Android apps for real users, pulled live from the Play Store.",

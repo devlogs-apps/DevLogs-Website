@@ -15,7 +15,7 @@ const barlowCondensed = Barlow_Condensed({
   display: "swap",
 })
 
-const SITE_URL = "https://devlogs.dev"
+const SITE_URL = "https://www.devlogs.pro"
 
 export const metadata: Metadata = {
   title: {
@@ -37,7 +37,6 @@ export const metadata: Metadata = {
   creator: "DevLogs",
   publisher: "DEVLOGS (SMC-PRIVATE) LIMITED",
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",

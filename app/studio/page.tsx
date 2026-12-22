@@ -8,6 +8,7 @@ import { FadeIn } from "@/components/motion"
 import { getPlayStoreApps, summarizeApps } from "@/lib/play-store"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/studio" },
   title: "Studio",
   description:
     "DevLogs is an independent Android studio. We build clean, fast apps for real users and publish them on Google Play. Build. Ship. Repeat.",
