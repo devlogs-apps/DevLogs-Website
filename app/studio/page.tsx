@@ -12,7 +12,9 @@ export const metadata: Metadata = {
   title: "Studio",
   description:
     "DevLogs is an independent Android studio. We build clean, fast apps for real users and publish them on Google Play. Build. Ship. Repeat.",
+  twitter: { images: ["/opengraph-image"] },
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Studio · DevLogs",
     description: "An independent Android studio. Build. Ship. Repeat.",
   },

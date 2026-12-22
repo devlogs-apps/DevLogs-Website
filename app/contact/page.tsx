@@ -11,7 +11,9 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with DevLogs. Feedback, ideas, partnerships, or support for any of our Android apps.",
+  twitter: { images: ["/opengraph-image"] },
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Contact · DevLogs",
     description: "Drop the DevLogs studio a line.",
   },

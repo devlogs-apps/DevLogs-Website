@@ -12,7 +12,9 @@ export const metadata: Metadata = {
   title: "Apps",
   description:
     "Every app DevLogs has shipped on Google Play. Clean, fast Android apps for real users, pulled live from the Play Store.",
+  twitter: { images: ["/opengraph-image"] },
   openGraph: {
+    images: ["/opengraph-image"],
     title: "Apps · DevLogs",
     description: "Every app we've shipped on Google Play, live from the Play Store.",
   },
