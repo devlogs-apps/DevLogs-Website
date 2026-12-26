@@ -26,11 +26,13 @@ export function PrivacyContent({
   childDirected,
   microphone,
   location,
+  recording,
 }: {
   appName?: string
   childDirected?: boolean
   microphone?: boolean
   location?: boolean
+  recording?: boolean
 }) {
   const app = appName ? `the ${appName} app` : "our apps"
   const App = appName ? appName : "Our apps"
@@ -206,6 +208,17 @@ export function PrivacyContent({
             can choose approximate instead of precise location where Android offers it.
           </Callout>
         ) : null}
+        {recording ? (
+          <Callout title="Audio and video you record or choose">
+            {App} uses your microphone, only after you grant the permission and only when
+            you start a recording, to capture audio you want to change. It also opens audio
+            and video files you pick from your device. Recording, voice effects and export
+            happen on your device, and results are saved to your device or shared only when
+            you choose. We do not receive, upload, store or listen to your recordings or
+            files, and we do not share them with advertisers. You can stop a recording at
+            any time and revoke the microphone permission in Android settings.
+          </Callout>
+        ) : null}
         {microphone ? (
           <Callout title="Microphone use">
             {App} uses your microphone to listen for claps so it can alert you and help you
@@ -223,6 +236,15 @@ export function PrivacyContent({
         </p>
         <Bullets
           items={[
+            ...(recording
+              ? [
+                  <>
+                    <strong>Microphone</strong>, to record the audio you want to change.
+                    Audio and video files you pick are opened through Android&apos;s file
+                    or media picker.
+                  </>,
+                ]
+              : []),
             ...(location
               ? [
                   <>
