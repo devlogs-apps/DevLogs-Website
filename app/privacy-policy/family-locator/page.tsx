@@ -14,7 +14,7 @@ import { SITE } from "@/lib/site"
 // PrivacyContent ("no account", "never stored") would be untrue for it.
 // The URL is hardcoded in the app (AppConstants.privacyPolicyUrl): do not rename.
 const APP = "Family Locator: Tracker & GPS"
-const DELETE_URL = "https://api.devlogs.pro/apps/familyLocator/account_deletion.php"
+const DELETE_URL = "/family-locator/delete-account"
 
 export const metadata: Metadata = {
   title: `Privacy Policy · ${APP}`,
@@ -366,11 +366,8 @@ export default function Page() {
               every account.
             </>,
             <>
-              <strong>On the web:</strong> if you have a password, use our{" "}
-              <a href={DELETE_URL} target="_blank" rel="noopener noreferrer">
-                account deletion page
-              </a>
-              . You do not need the App installed.
+              <strong>On the web:</strong> follow the steps on our{" "}
+              <a href={DELETE_URL}>account deletion page</a>. You do not need the App installed.
             </>,
             <>
               <strong>By email:</strong> write to {email} from the address on your account. Use
