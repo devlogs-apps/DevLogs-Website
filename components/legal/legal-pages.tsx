@@ -38,17 +38,26 @@ export function PrivacyAppPage({
   )
 }
 
-export function TermsAppPage({ appName }: { appName: string }) {
+export function TermsAppPage({
+  appName,
+  familyLocator,
+  lastUpdated = LEGAL_LAST_UPDATED,
+}: {
+  appName: string
+  /** Family location-sharing app: account, tracking-consent and no-emergency-use terms, no ads. */
+  familyLocator?: boolean
+  lastUpdated?: string
+}) {
   return (
     <LegalShell
       kind="Terms & Conditions"
       headline={appName}
       intro={`The terms that apply when you download and use the ${appName} app.`}
-      lastUpdated={LEGAL_LAST_UPDATED}
+      lastUpdated={lastUpdated}
       badge="Google Play"
       toc={TERMS_TOC}
     >
-      <TermsContent appName={appName} />
+      <TermsContent appName={appName} familyLocator={familyLocator} />
     </LegalShell>
   )
 }

@@ -22,7 +22,13 @@ export const TERMS_TOC: TocItem[] = [
   { id: "contact", label: "18. Contact" },
 ]
 
-export function TermsContent({ appName }: { appName?: string }) {
+export function TermsContent({
+  appName,
+  familyLocator,
+}: {
+  appName?: string
+  familyLocator?: boolean
+}) {
   const app = appName ? `the ${appName} app` : "our apps"
   const App = appName ? appName : "Our apps"
 
@@ -43,8 +49,9 @@ export function TermsContent({ appName }: { appName?: string }) {
           ]}
         />
         <Callout title="Plain language">
-          You can use our apps for personal, non-commercial enjoyment. Do not misuse them,
-          and understand that free apps are supported by ads.
+          {familyLocator
+            ? "Use the App only with people who know about it and agree to share their location. Never use it to track someone secretly, and do not rely on it in an emergency."
+            : "You can use our apps for personal, non-commercial enjoyment. Do not misuse them, and understand that free apps are supported by ads."}
         </Callout>
       </LegalSection>
 
@@ -77,6 +84,12 @@ export function TermsContent({ appName }: { appName?: string }) {
             "You must be at least the age of majority in your country of residence to accept these Terms.",
             "If you are a minor, you may use the App only with the consent and supervision of a parent or legal guardian who agrees to these Terms on your behalf.",
             "By using the App, you represent and warrant that you meet these requirements and that the information you provide to us is accurate.",
+            ...(familyLocator
+              ? [
+                  "You must be at least 13, or older where your country sets a higher age for consenting to online services, to have an account.",
+                  "You need an account to use the App. Keep your password and your family's invitation code safe, and tell us if you think someone else has used your account. Anyone with the invitation code can join your family.",
+                ]
+              : []),
           ]}
         />
       </LegalSection>
@@ -93,6 +106,15 @@ export function TermsContent({ appName }: { appName?: string }) {
       </LegalSection>
 
       <LegalSection id="acceptable-use" number={5} title="Acceptable use">
+        {familyLocator ? (
+          <Callout title="Consent to location sharing">
+            The App is for families and friends who agree to share their location with each
+            other. Each person must know the App is on their phone and choose to turn sharing
+            on. Tracking someone without their knowledge or consent can be a crime. A parent
+            or guardian may set up the App with a child old enough to have an account, where
+            the law allows, and should tell the child that their location is shared.
+          </Callout>
+        ) : null}
         <p>You agree that you will not:</p>
         <Clauses
           section={5}
@@ -102,6 +124,14 @@ export function TermsContent({ appName }: { appName?: string }) {
             "Use the App to break the law or to infringe the rights of others.",
             "Interfere with, disrupt or attempt to gain unauthorized access to the App or its related systems or networks.",
             "Remove, obscure or alter any ownership, copyright or other legal notices.",
+            ...(familyLocator
+              ? [
+                  "Use the App to stalk, harass, threaten, control or secretly monitor anyone, including a partner, employee or other adult.",
+                  "Install the App or turn on sharing on another person's phone without their knowledge and consent, or hide the App or its notification from them.",
+                  "Share another member's location, photo or details outside the family without their permission.",
+                  "Impersonate anyone, or upload a name or photo that is unlawful, offensive or not yours to use.",
+                ]
+              : []),
           ]}
         />
       </LegalSection>
@@ -109,11 +139,19 @@ export function TermsContent({ appName }: { appName?: string }) {
       <LegalSection id="ads-purchases" number={6} title="Ads, purchases and subscriptions">
         <Clauses
           section={6}
-          items={[
-            "Free versions of the App may display advertising provided by third parties. How advertising data is handled is explained in our Privacy Policy.",
-            "Some apps may offer optional in-app purchases or subscriptions, such as removing ads or unlocking content.",
-            "Purchases are processed by Google Play under its terms. Billing, cancellations and refunds are governed by the Store's policies, and we are not responsible for the Store's payment processing.",
-          ]}
+          items={
+            familyLocator
+              ? [
+                  "The App is currently free, shows no ads and offers no in-app purchases or subscriptions.",
+                  "If we add ads or paid features, we will update these Terms and our Privacy Policy first. Any purchase would be processed by Google Play under its terms.",
+                  "Your mobile operator may charge you for the data the App uses.",
+                ]
+              : [
+                  "Free versions of the App may display advertising provided by third parties. How advertising data is handled is explained in our Privacy Policy.",
+                  "Some apps may offer optional in-app purchases or subscriptions, such as removing ads or unlocking content.",
+                  "Purchases are processed by Google Play under its terms. Billing, cancellations and refunds are governed by the Store's policies, and we are not responsible for the Store's payment processing.",
+                ]
+          }
         />
       </LegalSection>
 
@@ -126,15 +164,20 @@ export function TermsContent({ appName }: { appName?: string }) {
               DevLogs or its licensors and are protected by intellectual-property laws.
             </>,
             "These Terms do not transfer any ownership or intellectual-property rights to you.",
-            "Wallpapers, artwork and other assets are licensed for personal use within the App only and may not be redistributed.",
+            familyLocator
+              ? "You keep your rights in the name, photo and other details you add. You allow us to store them and show them to your family so that the App can work. This permission ends when you delete them or your account."
+              : "Wallpapers, artwork and other assets are licensed for personal use within the App only and may not be redistributed.",
           ]}
         />
       </LegalSection>
 
       <LegalSection id="third-parties" number={8} title="Third-party services">
         <p>
-          The App relies on third-party services such as Google Play services, Google AdMob
-          and Firebase. Your use of those services is also subject to their own terms and
+          The App relies on third-party services such as{" "}
+          {familyLocator
+            ? "Google Play services, Google Maps, Google Sign-In and Firebase"
+            : "Google Play services, Google AdMob and Firebase"}
+          . Your use of those services is also subject to their own terms and
           privacy policies. We are not responsible for third-party services or for content
           they provide, and your dealings with them are solely between you and the relevant
           provider.
@@ -151,6 +194,15 @@ export function TermsContent({ appName }: { appName?: string }) {
           though we work to keep it reliable. Some jurisdictions do not allow the exclusion
           of certain warranties, so some of the above may not apply to you.
         </p>
+        {familyLocator ? (
+          <Callout title="Not for emergencies">
+            The App is not an emergency or safety-monitoring service and does not contact the
+            police, an ambulance or anyone else. Locations can be wrong, late or missing
+            because of GPS, network, battery, permission or phone settings. Distances are
+            straight-line estimates. Do not rely on the App to protect anyone&apos;s life or
+            safety. In an emergency, call your local emergency number.
+          </Callout>
+        ) : null}
       </LegalSection>
 
       <LegalSection id="liability" number={10} title="Limitation of liability">
@@ -180,7 +232,14 @@ export function TermsContent({ appName }: { appName?: string }) {
         <Clauses
           section={12}
           items={[
-            "You may stop using the App at any time by uninstalling it.",
+            familyLocator
+              ? "You may stop using the App at any time. Uninstalling it does not delete your account. To do that, open Settings in the App and choose Delete account, or follow the deletion steps in our Privacy Policy."
+              : "You may stop using the App at any time by uninstalling it.",
+            ...(familyLocator
+              ? [
+                  "We may suspend or delete an account without notice if we reasonably believe it is being used to track someone without consent or to put anyone at risk.",
+                ]
+              : []),
             "We may suspend or terminate your access if you breach these Terms or if we discontinue an app, with notice where practicable.",
             "Sections that by their nature should survive termination, including intellectual property, disclaimers, limitation of liability, indemnification and governing law, continue to apply after termination.",
           ]}
